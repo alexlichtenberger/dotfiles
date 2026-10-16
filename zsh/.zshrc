@@ -83,6 +83,20 @@ if [[ "$OSTYPE" == darwin* ]]; then
   PATH="$(brew --prefix coreutils)/libexec/gnubin:$PATH"
 fi
 
+# SSH keychain setup
+if [[ "$OSTYPE" == "darwin"* ]]; then
+    : 
+elif grep -qi microsoft /proc/version 2>/dev/null; then
+    if command -v keychain >/dev/null 2>&1; then
+        eval $(keychain --eval -q)
+    fi
+else
+    if [ -z "$SSH_AUTH_SOCK" ] && command -v keychain >/dev/null 2>&1; then
+        eval $(keychain --eval -q)
+    fi
+fi
+
 # set editor to neovim
 export EDITOR=nvim
 export VISUAL=nvim
+export PATH="$HOME/.local/bin:$PATH"
