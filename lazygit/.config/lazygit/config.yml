@@ -1,0 +1,33 @@
+git:
+  pagers:
+    - pager: bat --paging=never --color=always --style=numbers,changes
+      colorArg: never
+    - pager: >-
+        delta
+        --dark
+        --paging=never
+        --line-numbers
+        --side-by-side
+        --syntax-theme="Monokai Extended"
+        --file-style="blue"
+        --file-decoration-style="blue ul ol"
+        --hunk-header-style="file line-number"
+        --hunk-header-decoration-style="blue box"
+        --keep-plus-minus-markers
+        --tabs=2
+        --wrap-max-lines=4
+        --hyperlinks
+        --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
+    # Compact fallback — inline (not side-by-side) for very wide diffs / narrow panes
+    - pager: >-
+        delta
+        --dark
+        --paging=never
+        --line-numbers
+        --syntax-theme="Monokai Extended"
+        --file-style="blue"
+        --hunk-header-style="file line-number"
+        --keep-plus-minus-markers
+        --tabs=2
+        --wrap-max-lines=4
+    - {}  # builtin fallback
