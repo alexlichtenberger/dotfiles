@@ -1,7 +1,9 @@
 [tools]
 bun = "latest"
+go = "latest"
 node = "latest"
 pnpm = "latest"
+rust = "latest"
 
 [settings]
 
