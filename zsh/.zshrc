@@ -61,8 +61,10 @@ fi
 # GPG
 export GPG_TTY=$(tty)
 
-# zellij
-eval "$(zellij setup --generate-auto-start zsh)"
+# zellij (not inside Herdr)
+if [[ -z "$HC_TERMINAL_SOCKET" ]]; then
+  eval "$(zellij setup --generate-auto-start zsh)"
+fi
 
 # Zoxide
 eval "$(zoxide init zsh)"
@@ -100,3 +102,11 @@ fi
 export EDITOR=nvim
 export VISUAL=nvim
 export PATH="$HOME/.local/bin:$PATH"
+
+# Pi
+export PATH="/Users/alexlichtenberger/.local/share/mise/installs/node/26.3.0/bin:$PATH"
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/alexlichtenberger/.docker/completions $fpath)
+autoload -Uz compinit
+(( ${+_comps[docker]} )) || compinit
+# End of Docker CLI completions
