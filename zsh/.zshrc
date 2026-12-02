@@ -70,10 +70,16 @@ fi
 eval "$(zoxide init zsh)"
 
 # pnpm
-export PNPM_HOME="/home/alexlichtenberger/.local/share/pnpm"
+if [[ -n "$XDG_DATA_HOME" ]]; then
+  export PNPM_HOME="$XDG_DATA_HOME/pnpm"
+elif [[ "$OSTYPE" == darwin* ]]; then
+  export PNPM_HOME="$HOME/Library/pnpm"          # macOS
+else
+  export PNPM_HOME="$HOME/.local/share/pnpm"     # Linux/BSD
+fi
 case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
 
